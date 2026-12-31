@@ -90,6 +90,18 @@ or from an environment where `.tools/fhs` can start a fresh bubblewrap; if
 `sign_target_files_apks` is not on `PATH` the script re-enters the FHS wrapper
 and nested bubblewrap fails with `ENOSPC`.
 
+## Built
+
+- `crDroidAndroid-17.0-20261231-gta3xlwifi-v13.2-signed.zip` (2026-12-31)
+  - crDroid 13.2, Android 17, security patch 2026-12-01, userdebug, signed
+    with the shared Nothing Phone (2) / Pixel 8a release keys.
+  - SHA-256: `a5649c25218c2b1ff547d1dc98f7bfb951f39a724ce01a4ca9d77864b758843a`
+  - Layout: non-A/B block OTA (`system.new.dat.br`, `vendor.new.dat.br`,
+    `boot.img`), boot header `17.0.0 / 2026-11-01`, recovery untouched
+    (guards from the device `releasetools.py`).
+  - https://github.com/MiguVT/crdroid_samsung_gta3xlwifi/releases/tag/crdroid-13.2-20261231
+- OrangeFox R12.0: https://github.com/MiguVT/ofox_samsung_gta3xlwifi/releases/tag/R12.0-gta3xlwifi-20261231
+
 ## Install
 
 The tablet is non-A/B with a separate recovery partition. The ROM is signed
