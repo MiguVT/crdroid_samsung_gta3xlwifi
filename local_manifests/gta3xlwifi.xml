@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <remote name="oddhap" fetch="https://github.com/oddhap/" />
+  <remote name="migu" fetch="https://github.com/" />
+
+  <!-- Patched infrastructure forks (same generic fixes as the Nothing Phone (2) and Pixel 8a trees) -->
+  <remove-project name="crdroidandroid/android_build" path="build/make" />
+  <project path="build/make" name="MiguVT/android_build" remote="migu" revision="17.0-pong">
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <remove-project name="LineageOS/android_hardware_lineage_compat" path="hardware/lineage/compat" />
+  <project path="hardware/lineage/compat" name="MiguVT/android_hardware_lineage_compat" remote="migu" revision="lineage-24.0-pong" />
+
+  <!-- Samsung Galaxy Tab A 10.1 (2019) SM-T510 / gta3xlwifi -->
+  <project path="device/samsung/gta3xlwifi" name="android_device_samsung_gta3xlwifi" remote="oddhap" revision="lineage-24.0-arm64" />
+  <project path="vendor/samsung/gta3xlwifi" name="android_vendor_samsung_gta3xlwifi" remote="oddhap" revision="lineage-24.0" />
+
+  <!-- VNDK 30 runtime for the Samsung Android 11 vendor HAL/TEE stack -->
+  <project name="platform/prebuilts/vndk/v30" path="prebuilts/vndk/v30"
+           remote="aosp" revision="b2a975dfb122d37c37af780be63a9faf8d76d143"
+           upstream="refs/tags/android-14.0.0_r75" clone-depth="1" groups="pdk" />
+
+</manifest>

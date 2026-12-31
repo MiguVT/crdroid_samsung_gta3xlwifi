@@ -1,0 +1,14 @@
+diff --git a/tools/releasetools/common.py b/tools/releasetools/common.py
+index 3da74833dd..7a0f8fd9e2 100644
+--- a/tools/releasetools/common.py
++++ b/tools/releasetools/common.py
+@@ -1115,6 +1115,9 @@ class PartitionBuildProps(object):
+     """
+     data = ''
+     partition_map = PartitionMapFromTargetFiles(input_file)
++    if name not in partition_map:
++      logger.warning('No {} partition directory in target files; skipping its build.prop'.format(name))
++      return data
+     for prop_file in ['{}/etc/build.prop'.format(partition_map[name]),
+                       '{}/build.prop'.format(partition_map[name])]:
+       try:
