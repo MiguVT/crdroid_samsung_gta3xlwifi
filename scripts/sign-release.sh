@@ -59,6 +59,27 @@ sign_target_files_apks -o -d "${KEYS_DIR}" \
   --avb_vbmeta_vendor_algorithm SHA256_RSA2048 \
   "${TARGET_FILES}" "${SIGNED_TARGET_FILES}"
 
+# sign_target_files_apks drops prebuilt images it cannot rebuild (this device
+# has no VENDOR/ tree: vendor.img is a prebuilt). Put back exactly the
+# missing prebuilt images from the unsigned target files.
+echo "==> Restoring prebuilt images dropped by sign_target_files_apks"
+python3 - "${TARGET_FILES}" "${SIGNED_TARGET_FILES}" <<'PY'
+import sys, zipfile
+src, dst = sys.argv[1:]
+with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst) as b:
+    missing = sorted(set(a.namelist()) - set(b.namelist()))
+assert set(missing) <= {'IMAGES/vendor.img', 'IMAGES/cache.img'}, missing
+with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst, 'a', allowZip64=True) as b:
+    for name in missing:
+        info = a.getinfo(name)
+        b.writestr(info, a.read(name), compress_type=info.compress_type)
+print('restored', missing)
+with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst) as b:
+    for name in ('IMAGES/boot.img', 'IMAGES/vendor.img'):
+        if name in a.namelist():
+            assert a.read(name) == b.read(name), name + ' changed by signing'
+PY
+
 echo "==> Generating signed OTA package"
 echo "    output: ${OUTPUT_ZIP}"
 ota_from_target_files -k "${KEYS_DIR}/releasekey" \
