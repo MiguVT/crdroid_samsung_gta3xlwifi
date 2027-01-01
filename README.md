@@ -5,6 +5,10 @@ Galaxy Tab A 10.1 (2019) Wi-Fi (`gta3xlwifi`, Exynos 7904).
 
 Maintained by [@miguvt](https://github.com/MiguVT).
 
+> **Status:** tested on the SM-T510 and working, but this project will not
+> receive big changes. I am preparing this tablet as a gift for a friend of a
+> friend who does not have any tablet.
+
 The device bring-up comes from [oddhap](https://github.com/oddhap/android_build_samsung_gta3xlwifi),
 which maintains the LineageOS 24.0 (Android 17) port for this tablet (native
 ARM64 userspace with retained ARM32 Samsung HAL/TEE services).
