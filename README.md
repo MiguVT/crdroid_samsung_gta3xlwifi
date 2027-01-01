@@ -104,15 +104,19 @@ and nested bubblewrap fails with `ENOSPC`.
     `boot.img`), boot header `17.0.0 / 2026-11-01`, recovery untouched
     (guards from the device `releasetools.py`).
   - https://github.com/MiguVT/crdroid_samsung_gta3xlwifi/releases/tag/crdroid-13.2-20261231
-- OrangeFox R12.0: https://github.com/MiguVT/ofox_samsung_gta3xlwifi/releases/tag/R12.0-gta3xlwifi-20261231
+- OrangeFox R12.0 (build only, does not boot on the SM-T510):
+  https://github.com/MiguVT/ofox_samsung_gta3xlwifi/releases/tag/R12.0-gta3xlwifi-20261231
 
 ## Install
 
 The tablet is non-A/B with a separate recovery partition. The ROM is signed
 with the shared Nothing Phone (2) / Pixel 8a release keys.
 
-- Recovery: [OrangeFox for gta3xlwifi](https://github.com/MiguVT/ofox_samsung_gta3xlwifi)
-  (see the [ofox project](../ofox_samsung_gta3xlwifi/README.md)).
+- Recovery: the ARM64 TWRP 3.7.1_12 from
+  [oddhap/android_device_samsung_gta3xlwifi_twrp](https://github.com/oddhap/android_device_samsung_gta3xlwifi_twrp)
+  with the header OS/SPL word patched to `0x220001ab` (matches the Android 17
+  boot image and the OTA recovery preflight). OrangeFox `fox_16.0` does not
+  boot on this kernel.
 - Flash the crDroid OTA from recovery (sideload or install). A clean flash
   (format data) is required when coming from a ROM signed with other keys.
 
